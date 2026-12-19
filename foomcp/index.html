@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#002fb8">
+<title>FooMCP — macOS 本地 MCP 服务管理</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#002fb8;--muted:#c6d9ff;--line:#ffffff35;--logo:url(data:image/webp;base64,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)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blue);color:white;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+h1,h2,h3,p,figure,ol{margin:0}
+a,button{color:inherit;text-decoration:none;transition:.2s}
+button{background:none;border:0;font:inherit;cursor:pointer;padding:0}
+a:hover,button:hover{color:#ffb562}
+:focus-visible{outline:3px solid #ffbf66;outline-offset:5px}
+svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(86%,1160px);margin:auto}
+.flex,.brand,nav,.cta,.row,.bar,.head,.foot,.add,.clients div,.services div{display:flex;align-items:center;gap:10px}
+.brand{font-size:27px;font-weight:750;letter-spacing:-.8px}
+.mark{display:block;background:var(--logo) center/contain no-repeat;width:1.45em;aspect-ratio:1;flex:none}
+.top{overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at 69% 76%,#1462ff 0%,transparent 54%),linear-gradient(115deg,#002fb8 42%,#0027ac)}
+header{justify-content:space-between;height:96px}
+nav{gap:clamp(20px,3vw,44px);font-weight:550}
+#language{gap:7px}
+.outline{border:1.5px solid #fffd;padding:6px 24px;border-radius:14px}
+.outline:hover{background:white;color:var(--blue)}
+.hero{display:grid;grid-template-columns:51% 46%;align-items:center;justify-content:space-between;padding:clamp(40px,5vw,80px) 0 clamp(94px,9vw,144px)}
+h1{font-size:clamp(46px,5.55vw,76px);line-height:1.16;letter-spacing:-.035em;font-weight:800;text-shadow:0 5px 16px #00137132}
+:lang(en) h1{font-size:clamp(43px,5.2vw,72px);line-height:1.07;letter-spacing:-.048em}
+h1 span{color:#ff9529;white-space:pre-line}
+.intro p{font-size:clamp(17px,1.45vw,20px);max-width:24em;color:#ebf1ff;margin:26px 5% 34px 0;line-height:1.7;text-wrap:pretty}
+.cta{width:fit-content;justify-content:center;padding:14px 32px;background:linear-gradient(#ff9527,#ff6506);box-shadow:inset 0 2px 2px #fff7,0 12px 28px #00136670,0 3px 5px #00136630;border-radius:16px;font-weight:700;font-size:21px;text-shadow:0 1px 3px #9b360048}
+.cta:hover{color:white;transform:translateY(-3px);filter:brightness(1.09)}
+small{display:block;color:#deebff;margin-top:13px;font-size:15px}
+#wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:#64dfff;stroke-width:1;opacity:.92;mask-image:linear-gradient(165deg,transparent 25%,black 62%)}
+.preview{position:relative;font-size:clamp(13px,1.25vw,17px);user-select:none}
+.bar{line-height:1.4;justify-content:flex-end;padding:.38em 1.15em;gap:1.15em;border-radius:1.1em;background:linear-gradient(110deg,#ffffff15,#ffffff32);box-shadow:inset 0 1px 2px #fff5,0 10px 25px #00157933;font-weight:500}
+.bar span{width:5.4em;text-align:right}.bar svg:first-child{width:1.65em;height:1.65em}
+.panel{position:relative;background:linear-gradient(125deg,#fff,#edf2ff 95%);border:1px solid white;color:#151e36;width:91%;margin:1.2em auto 0;padding:1.15em;border-radius:1.4em;box-shadow:0 34px 70px -12px #00135999,0 6px 15px #00135e40,inset 0 0 2em white}
+.preview:before{content:"";position:absolute;right:15.7em;top:3.05em;border-radius:4px;background:#fcfdff;width:1.3em;height:1.3em;transform:rotate(45deg);z-index:-1}
+.head{gap:.75em;border-bottom:1px solid #18234424;padding-bottom:.9em;margin-bottom:.5em}
+.head .mark{width:3em}
+.head .flex{gap:.45em}
+.head strong{font-size:1.2em;letter-spacing:-.02em}
+.head svg{margin-left:auto;color:var(--blue)}
+code,.panel em,.row:after{font-size:.78em;color:#5c6478;font-style:normal}
+code{font-family:ui-monospace,monospace;display:block}
+.dot,.row:before{content:"";width:.55em;height:.55em;background:#26bf58;border-radius:50%;flex:none}
+.row{padding:.45em;gap:.65em;line-height:1.45;min-height:3.95em;border-radius:9px}
+.row:hover{background:#10285e0e}
+.row b{font-weight:550}
+.row em{display:block}
+.row>em{margin-left:auto}
+.row:after{content:"";width:.45em;height:.45em;border:solid #8e95a5;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.add{justify-content:center;background:var(--blue);color:white;padding:.52em;border-radius:.65em;margin:.85em 0;font-weight:550;gap:.4em}
+.foot{border-top:1px solid #18234424;padding-top:1em;color:var(--blue);justify-content:space-between;font-size:.92em}
+.foot span{display:flex;align-items:center;gap:.4em;padding:.3em .7em}
+.foot span:last-child{color:#d52d40;background:#ff293015;border-radius:.55em}
+.lower{background:linear-gradient(#001e91,#002798 64%,#001a79)}
+#how,#start{content-visibility:auto;contain-intrinsic-size:auto 480px;padding:80px 0}
+.flow{display:grid;grid-template-columns:26% 15% 12% 15% 32%;align-items:center;width:min(100%,940px);margin:auto;font-size:clamp(16px,1.65vw,22px)}
+.clients{display:grid;gap:14px}
+.clients div,.services,.hub{background:linear-gradient(130deg,#ffffff16,#ffffff06);border:1px solid #91bdff;border-radius:20px;box-shadow:inset 0 1px 6px #ffffff35,0 8px 24px #00115766;font-weight:600;text-align:center}
+.clients div{padding:.45em 0 .45em 1.4em;gap:.7em}
+.hub{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(135deg,#376cff,#001f9c);border-color:#ffffff40}
+.hub .mark{width:72%}
+.services{padding:.7em}
+.services div{justify-content:space-evenly;margin-top:.5em}
+.wire{width:100%;height:auto;stroke:#9dcaff;stroke-width:2}
+.pulse{stroke:white;stroke-width:3;stroke-dasharray:16 180;animation:send 3s linear infinite;filter:drop-shadow(0 0 3px #54dfff)}
+@keyframes send{to{stroke-dashoffset:-196}}
+.features,ol{display:grid;grid-template-columns:repeat(4,1fr);gap:5%;margin-top:80px}
+.features svg{width:36px;height:36px}
+h3{font-size:22px;margin:10px 0 8px}
+.lower p,footer{color:var(--muted)}
+#start{text-align:center;border-top:1px solid var(--line)}
+h2{font-size:clamp(34px,3.5vw,48px);letter-spacing:-.03em}
+ol{list-style:none;grid-template-columns:repeat(3,1fr);padding:0;margin:44px 0 52px;counter-reset:steps}
+li{position:relative;counter-increment:steps}
+li:before{content:counter(steps);display:block;margin:0 auto 18px;width:52px;line-height:52px;font-size:25px;font-weight:bold;border-radius:50%;background:linear-gradient(150deg,#5bcaff,#184eff);box-shadow:inset 0 2px 4px #fff7,0 6px 20px #00126766}
+li+li:after{content:"";position:absolute;width:34%;height:1px;top:26px;left:-26%;background:#ffffff60}
+#start .cta{margin:auto}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px}
+footer .flex{gap:12px 22px;flex-wrap:wrap}
+footer strong,footer .brand{color:white}
+footer .brand{font-size:21px}
+footer .flex+.flex{margin-top:20px}
+footer a:not(.brand){text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff60}
+@media(max-width:960px){
+.wrap{width:90%}.panel{width:100%}.features{grid-template-columns:1fr 1fr;gap:34px}.hero{grid-template-columns:49% 49%}
+}
+@media(max-width:800px){
+header{height:76px}.brand{font-size:22px}nav{gap:18px;font-size:14px}nav .jump{display:none}.outline{padding:5px 14px;border-radius:11px}
+.hero{display:block;text-align:center;padding:40px 0 64px}
+h1,:lang(en) h1{font-size:clamp(36px,10vw,58px)}
+.intro{max-width:490px;margin:auto}.intro p{margin:20px auto 26px;font-size:16px}
+.cta{margin:auto;font-size:18px;padding:12px 24px}
+.preview{text-align:left;margin:46px auto 0;max-width:440px;font-size:clamp(11.5px,3.5vw,16px)}
+#wave{top:38%;height:65%}
+#how,#start{padding:52px 0}
+.flow{font-size:14px}.clients div{padding:.55em;gap:6px;justify-content:center}.services div{gap:4px}
+ol{display:flex;flex-direction:column;gap:32px}li{max-width:350px;margin:auto}li+li:after{display:none}
+}
+@media(max-width:560px){
+.flow{grid-template-columns:35% 8% 17% 8% 32%;font-size:clamp(11px,3vw,15px)}
+.clients div,.services{border-radius:12px;padding:.55em .15em}.clients{gap:6px}.services svg{width:1.1em}
+.features{margin-top:50px;gap:24px 18px}.features svg{width:29px;height:29px}
+h3{font-size:18px;margin:6px 0}.lower p{font-size:14px}
+footer .flex{gap:12px 15px}footer strong{width:100%}footer .brand{font-size:18px}
+}
+@media(max-width:365px){nav{gap:10px;font-size:13px}.outline{padding:5px 9px}.brand{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}a,button{transition:none}}
+</style>
+</head>
+<body id="top">
+<svg style="display:none" aria-hidden="true">
+<defs>
+<path id="apple" fill="currentColor" stroke="none" d="M17.1 1c.1 1.5-.6 3-1.5 4-1 1-2.4 1.7-3.8 1.6-.2-1.4.5-2.9 1.5-4C14.2 1.7 15.8 1 17.1 1ZM20.9 8.5c-4.3 2.5-3.4 7.6.6 9.1-1.1 2.7-3 5.5-5 5.4-1.5 0-2.2-.9-4.1-.9-1.8 0-2.9.9-4.2.9C5.1 23 1 15.2 3.1 10.5 4.4 7.6 7 6.3 9.5 7c1.4.4 2.1.9 3 .9 1.6 0 5.1-2.8 8.4.6Z"/>
+<g id="globe"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></g>
+<g id="power"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></g>
+<g id="gear"><circle cx="12" cy="12" r="3"/><path d="m10 2-.7 2.4-2 .9L5 4.2 2.5 8l1.8 1.8v4.4L2.5 16 5 19.8l2.3-1.1 2 .9L10 22h4l.7-2.4 2-.9 2.3 1.1 2.5-3.8-1.8-1.8V9.8L21.5 8 19 4.2l-2.3 1.1-2-.9L14 2Z"/></g>
+<g id="link"><path d="m9 15 6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></g>
+</defs>
+</svg>
+<main>
+<div class="top">
+<svg id="wave" viewBox="0 0 1440 850" preserveAspectRatio="none" aria-hidden="true"></svg>
+<header class="wrap flex">
+<a class="brand" href="#top"><i class="mark"></i>FooMCP</a>
+<nav>
+<a class="jump" href="#how" data-en="How it works">工作原理</a>
+<a class="jump" href="#start" data-en="Quick start">快速上手</a>
+<button class="flex" id="language" type="button"><svg viewBox="0 0 24 24"><use href="#globe"/></svg><span data-en="中文">EN</span></button>
+<a class="outline" href="#" data-en="Download">下载</a>
+</nav>
+</header>
+<div class="hero wrap">
+<div class="intro">
+<h1><span style="color:inherit" data-en="One gateway|for all your local|MCP servers">一个入口，&#10;管理所有本地&#10;MCP 服务</span><span data-en=".">。</span></h1>
+<p data-en="Manage local MCP servers from your Mac’s menu bar. Connect Claude Code, Codex, and other agents through a single address.">在 Mac 菜单栏里集中管理本地 MCP 服务。让 Claude Code、Codex 等 Agent 通过同一个地址接入。</p>
+<a class="cta" href="#"><svg viewBox="0 0 24 24"><use href="#apple"/></svg><span data-en="Download FooMCP">下载 FooMCP</span></a>
+<small>macOS 15.0+</small>
+</div>
+<figure class="preview" role="img" aria-label="FooMCP 菜单栏示例">
+<div class="bar">
+<svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 13Q2 4 11 3V1h2v2q9 1 10 10a6 6 0 0 0-6 0 10 10 0 0 0-10 0 6 6 0 0 0-6 0"/><path d="M12 13v7a2 2 0 0 1-4 0"/><path stroke="#375bca" stroke-width="1" d="M7 13Q7 6 11 3m6 10q0-7-4-10"/></svg>
+<svg viewBox="0 0 24 24" stroke-width="3"><path d="M2 8q10-8 20 0M6 12q6-5 12 0m-8 4q2-2 4 0m-2 3h.01"/></svg>
+<svg viewBox="0 0 28 16" style="width:1.75em" stroke-width="1"><rect x="1" y="2" width="23" height="12" rx="3"/><rect x="3" y="4" width="18" height="8" rx="1" fill="currentColor"/><path d="M26 6v4"/></svg>
+<svg viewBox="0 0 24 24" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<span data-en="Wed 10:24">周三 10:24</span>
+</div>
+<div class="panel">
+<div class="head flex">
+<i class="mark"></i>
+<div><div class="flex"><strong>FooMCP</strong><i class="dot"></i><em data-en="Running">运行中</em></div><code>http://127.0.0.1:9877/mcp</code></div>
+<svg viewBox="0 0 24 24"><rect x="8" y="7" width="12" height="15" rx="2"/><path d="M5 17H4q-1 0-1-2V4q0-2 2-2h8q2 0 2 2"/></svg>
+</div>
+<div class="row"><div><b>Filesystem</b><em>http://127.0.0.1:8765/mcp</em></div><em data-en="12 tools">12 个工具</em></div>
+<div class="row"><div><b>GitHub</b><em>http://127.0.0.1:8766/mcp</em></div><em data-en="18 tools">18 个工具</em></div>
+<div class="row"><div><b>Browser</b><em>http://127.0.0.1:8767/mcp</em></div><em data-en="9 tools">9 个工具</em></div>
+<div class="row"><div><b>Notes</b><em>http://127.0.0.1:8768/mcp</em></div><em data-en="6 tools">6 个工具</em></div>
+<div class="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span data-en="Add MCP Server…">添加 MCP 服务…</span></div>
+<div class="foot">
+<span><svg viewBox="0 0 24 24"><use href="#gear"/></svg><bdi data-en="Settings">设置</bdi></span>
+<span data-en="About">关于</span>
+<span><svg viewBox="0 0 24 24"><use href="#power"/></svg><bdi data-en="Quit">退出</bdi></span>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="lower">
+<section id="how" class="wrap">
+<div class="flow">
+<div class="clients">
+<div><svg viewBox="0 0 24 24" style="stroke:#ff883d" stroke-width="2.7"><path d="m12 2v20M2 12h20M7 3.34l10 17.32M3.34 7l17.32 10M7 20.66 17 3.34M3.34 17 20.66 7"/></svg>Claude Code</div>
+<div><svg viewBox="0 0 24 24"><rect x="1.5" y="3" width="21" height="18" rx="6"/><path d="m6 8 4 4-4 4m7 0h5"/></svg>Codex</div>
+</div>
+<svg class="wire" viewBox="0 0 140 100"><path id="join" d="M0 12H24Q51 12 57 31T90 50H130M0 88H24Q51 88 57 69T90 50H130"/><use href="#join" class="pulse"/><path d="m120 42 11 8-11 8"/></svg>
+<div class="hub" role="img" aria-label="FooMCP"><i class="mark"></i></div>
+<svg class="wire" viewBox="0 0 140 100"><path d="M0 50H130m-10-8 11 8-11 8"/><path class="pulse" d="M0 50H130"/></svg>
+<div class="services"><span data-en="Local MCP servers">本地 MCP 服务</span>
+<div>
+<svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/></svg>
+<svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><path d="M6 8v8m12-8q0 6-6 6t-6 2"/></svg>
+<svg viewBox="0 0 24 24"><use href="#globe"/></svg>
+<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h8m-8 5h4"/></svg>
+</div></div>
+</div>
+<div class="features">
+<article><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>
+<h3 data-en="Menu bar controls">菜单栏管理</h3><p data-en="Add, enable, or disable local servers from the parasol menu.">点开彩伞图标，就能添加、启用或停用本地服务。</p></article>
+<article><svg viewBox="0 0 24 24"><use href="#link"/></svg>
+<h3 data-en="One address">统一接入</h3><p data-en="Copy a configuration for Claude Code, Codex, or a generic MCP client.">共用一个代理地址，按需复制 Claude Code、Codex 或通用配置。</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>
+<h3 data-en="Server status">服务状态</h3><p data-en="Check tool counts and connection status. Retry offline servers from their details.">查看连接状态和工具数量。服务离线时，可在详情中重试。</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6"/></svg>
+<h3 data-en="Access tokens">访问令牌</h3><p data-en="FooMCP stores its token in macOS Keychain. Rotate it in Settings and update each agent.">令牌保存在 macOS 钥匙串中。在设置中更换后，需更新各 Agent 的配置。</p></article>
+</div>
+</section>
+<section id="start" class="wrap">
+<h2 data-en="Quick start">快速上手</h2>
+<ol>
+<li><h3 data-en="Install FooMCP">下载安装</h3><p data-en="Open FooMCP on your Mac and click the parasol in the menu bar.">安装并打开 FooMCP，点击 Mac 菜单栏里的彩伞图标。</p></li>
+<li><h3 data-en="Add a server">添加 MCP 服务</h3><p data-en="Choose “Add MCP Server…” and paste the local HTTP URL of a running MCP server.">点击「添加 MCP 服务…」，粘贴正在运行的本机 MCP 服务的 HTTP 地址。</p></li>
+<li><h3 data-en="Connect your agent">连接 Agent</h3><p data-en="Use the copy icon to select your agent’s configuration and paste it into its config file. Keep the included token private.">点击复制图标，选择对应的 Agent 格式，粘贴到配置文件中。配置含访问令牌，请妥善保管。</p></li>
+</ol>
+<a class="cta" href="#"><svg viewBox="0 0 24 24"><use href="#apple"/></svg><span data-en="Download FooMCP">下载 FooMCP</span></a>
+<small>macOS 15.0+</small>
+</section>
+</div>
+</main>
+<footer class="wrap">
+<div class="flex"><a href="#top" class="brand"><i class="mark"></i>FooMCP</a><span data-en="Made by Fuqiang">福强出品</span><a href="https://afoo.me/">afoo.me</a></div>
+<div class="flex">
+<strong data-en="More from Fuqiang">福强的更多内容</strong>
+<a href="https://afoo.me/" data-en="Home Page">剑毅阁 志</a>
+<a href="https://kb.afoo.me/" data-en="Fuqiang’s Private School">福强私学</a>
+<a href="https://jiagoubaike.com/" data-en="Architecture Wiki">架构百科</a>
+<a href="https://afoo.me/posts.html" data-en="Blog Posts">博客文章</a>
+<a href="https://afoo.me/books.html" data-en="Books &amp; Publishing">创作出版</a>
+<a href="https://afoo.me/" data-en="Products &amp; Services">产品与服务</a>
+<a href="https://auth.afoo.me/user.html" data-en="Account">登录信息</a>
+<a href="https://afoo.me/crosslinks.html" data-en="More Links">更多链接</a>
+</div>
+</footer>
+<script>
+const labels = document.querySelectorAll('[data-en]');
+for (const item of labels) item.dataset.zh = item.textContent;
+function translate(lang) {
+  const en = lang === 'en';
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  document.title = en ? 'FooMCP — Local MCP servers for macOS' : 'FooMCP — macOS 本地 MCP 服务管理';
+  document.querySelector('figure').ariaLabel = en ? 'FooMCP menu bar example' : 'FooMCP 菜单栏示例';
+  for (const item of labels) item.textContent = item.dataset[lang].replaceAll('|','\n');
+}
+let language = navigator.language.startsWith('zh') ? 'zh' : 'en';
+try { language = localStorage.getItem('foomcp.lang') || language; } catch {}
+translate(language === 'en' ? 'en' : 'zh');
+document.querySelector('#language').onclick = () => {
+  language = document.documentElement.lang === 'en' ? 'zh' : 'en';
+  translate(language);
+  try { localStorage.setItem('foomcp.lang', language); } catch {}
+};
+
+// Interpolate the two edges of each ribbon in SVG viewBox coordinates.
+const wave = document.querySelector('#wave');
+function ribbon(a,b,count,opacity) {
+  for (let i=0; i<=count; i++) {
+    const t=i/count;
+    const p=a.map((v,j)=>Math.round(v+(b[j]-v)*t));
+    const line=document.createElementNS(wave.namespaceURI,'path');
+    line.setAttribute('d','M-10 '+p[0]+' C'+p.slice(1).join(' '));
+    line.setAttribute('opacity',opacity*(1-.6*t));
+    wave.append(line);
+  }
+}
+ribbon([782,320,649,293,930,691,665,1000,455,1200,740,1450,93],
+       [906,180,690,450,610,748,798,1020,970,1330,682,1450,338],38,.92);
+ribbon([890,260,595,455,898,730,584,928,359,1250,643,1450,260],
+       [792,220,718,512,804,758,815,1070,827,1330,534,1450,88],27,.72);
+</script>
+</body>
+</html>
