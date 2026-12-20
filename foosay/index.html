@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#002fb8">
+<title>FooSay · Mac 语音输入</title>
+<script>
+  let language = navigator.language.startsWith('zh') ? 'zh-CN' : 'en';
+  try {
+    const saved = localStorage.getItem('foosay.language');
+    if (['zh-CN','en'].includes(saved)) language = saved;
+  } catch {}
+  document.documentElement.lang = language;
+</script>
+<style>
+:root { --orange:#ff9415; --soft:#d6e4ff; scroll-behavior:smooth }
+* { box-sizing:border-box }
+body {
+  background-color:#002FB8; color:white; margin:0; text-align:center;
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+html[lang=en] [lang=zh],html[lang=zh-CN] [lang=en] { display:none }
+a,button,select { color:inherit; font:inherit; text-decoration:none; cursor:pointer }
+button { border:none; padding:0; background:none }
+a:hover,button:hover,.language:hover { color:#ffba62 }
+:focus-visible,.language:focus-within { outline:3px solid #ffbf71; outline-offset:5px }
+svg { width:1.3em; height:1.3em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.defs { position:absolute; width:0; height:0 }
+header,.brand,nav,.language,.download,.replay,.maker { display:flex; align-items:center; justify-content:center; gap:10px }
+header,footer,#features { margin:auto; width:min(90%,1160px) }
+header { padding:26px 0; justify-content:space-between }
+.brand { font-size:29px; font-weight:800; letter-spacing:-1px }
+.brand img { width:46px; height:46px; box-shadow:0 5px 12px #00145040; border-radius:23% }
+nav { gap:24px; font-weight:500 }
+.language { position:relative; gap:8px }
+.language::before { content:""; width:1px; height:17px; margin-right:16px; background:#ffffff70 }
+.language svg:last-of-type { width:14px; stroke-width:3 }
+select { position:absolute; inset:0 0 0 auto; width:calc(100% - 24px); opacity:0 }
+.hero { overflow:hidden; padding:clamp(44px,7vh,92px) 0 0 }
+h1 { margin:0; font-size:clamp(42px,6.25vw,88px); line-height:1.2; font-weight:800; letter-spacing:-.045em; text-wrap:balance }
+h1 b { color:var(--orange); margin-right:-.5em }
+:lang(en) h1 b { margin-right:0 }
+.lead { margin:22px auto 32px; width:90%; font-size:clamp(18px,1.75vw,25px); text-wrap:balance }
+.download {
+  position:relative; z-index:1; width:fit-content; padding:15px 35px; border-radius:22px;
+  background:linear-gradient(170deg,#ff9908,#ff7000 85%); color:white; font-size:21px; font-weight:650;
+  box-shadow:inset 0 1px 2px #ffce71,0 10px 24px #00145955,0 3px 6px #00135422;
+  text-shadow:0 1px 3px #99400040; margin:auto; transition:transform .2s,box-shadow .2s;
+}
+.download:hover { color:white; transform:translateY(-3px); box-shadow:0 12px 32px #ff8e0044,0 10px 22px #00145955 }
+.download:active { transform:translateY(1px) }
+.download svg { fill:currentColor; stroke:none }
+small { position:relative; z-index:1; display:block; margin-top:11px; font-size:15px; color:var(--soft) }
+.stage { position:relative; margin:clamp(64px,9vh,104px) auto 0; width:min(68%,720px) }
+.ribbon { position:absolute; width:100vw; height:clamp(405px,42vw,610px); left:50%; top:48%; transform:translate(-50%,-50%); pointer-events:none; stroke:none }
+.note {
+  position:relative; background:linear-gradient(165deg,#fff 30%,#f0f5ffed); color:#111827; border-radius:19px;
+  box-shadow:0 26px 60px #00145555,0 6px 20px #00186040,inset 0 0 0 1px white;
+}
+.titlebar {
+  position:relative; border-radius:19px 19px 0 0; background:linear-gradient(#f6f8fe,#e1e7f2);
+  font-weight:550; padding:10px 0; font-size:16px; color:#505664; border-bottom:1px solid #d7deea;
+}
+.titlebar::before { content:""; position:absolute; width:13px; height:13px; border-radius:50%; background:#ff5f57; left:19px; top:calc(50% - 6.5px); box-shadow:22px 0 #febc2e,44px 0 #29c840 }
+.text { margin:0; padding:clamp(35px,4vw,54px) 4% 0; height:clamp(160px,15vw,204px); font-size:clamp(19px,2.68vw,33px); font-weight:550; letter-spacing:-.02em; text-align:left }
+.text::after { content:""; display:inline-block; vertical-align:-.19em; border-right:3px solid #1459ff; height:1.25em; margin-left:2px }
+.capsule {
+  position:absolute; left:50%; bottom:0; transform:translate(-50%,45%); color:white;
+  background:linear-gradient(160deg,#292f39,#101217); border-radius:40px; width:242px; height:60px;
+  display:grid; place-items:center; box-shadow:inset 0 1px 2px #ffffff40,0 12px 24px #000b304d,0 3px 8px #00164233;
+}
+.capsule > div { display:flex; gap:18px; align-items:center; font-size:20px; font-weight:500 }
+#bars { height:38px; width:130px }
+#bars path { transform-origin:center; stroke-width:3.5 }
+.recording #bars path { animation:voice .54s ease-in-out 8 alternate }
+@keyframes voice { to { transform:scaleY(.14) } }
+.capsule .processing,.polish .voice { display:none }
+.polish .processing { display:flex }
+.replay { position:relative; font-weight:500; margin:78px auto 0; padding:9px 16px }
+#features { display:grid; grid-template-columns:repeat(3,1fr); gap:5%; padding:100px 0 78px; content-visibility:auto; contain-intrinsic-size:auto 380px }
+article svg { width:58px; height:58px; stroke-width:1.55 }
+h2 { font-size:27px; margin:13px auto 8px; letter-spacing:-.025em }
+article p { margin:0 auto; max-width:18em; font-size:17px; line-height:1.75; text-wrap:balance; color:var(--soft) }
+footer { margin:85px auto 0; padding:33px 0 48px; border-top:1px solid #ffffff38 }
+.maker { gap:18px; font-size:17px }
+.maker a:first-child { font-size:22px; font-weight:750 }
+.more { margin-top:21px; display:flex; justify-content:center; flex-wrap:wrap; gap:10px 23px; color:var(--soft); font-size:14px }
+.more strong { color:white }
+@media(max-width:850px) {
+  .stage { width:80% }
+  #features { gap:3% }
+  article p { font-size:15px }
+  .more strong { width:100% }
+}
+@media(max-width:680px) {
+  header { padding:20px 0 }
+  .brand { font-size:21px; gap:7px }
+  .brand img { width:34px; height:34px }
+  nav { gap:12px; font-size:14px }
+  .language { gap:5px }
+  .language::before { margin-right:7px }
+  select { width:calc(100% - 12px) }
+  h1 { font-size:clamp(36px,10.7vw,56px) }
+  h1 span span { display:block }
+  h1 span span:first-child { margin-right:-.65em }
+  :lang(en) h1 span span:first-child { margin:0 }
+  .lead { font-size:16px; margin:20px auto 26px }
+  .download { padding:13px 26px; font-size:18px; border-radius:18px }
+  small { font-size:13px }
+  .stage { width:88%; margin-top:70px }
+  .ribbon { width:126vw; height:355px }
+  .titlebar { font-size:13px; padding:8px }
+  .titlebar::before { transform:scale(.73); left:12px }
+  .text { font-size:clamp(18px,5vw,22px); padding:26px 7% 0; height:155px; text-wrap:balance }
+  .capsule { width:196px; height:50px }
+  #bars { width:106px }
+  .capsule > div { font-size:17px; gap:13px }
+  .replay { margin-top:64px; font-size:15px }
+  #features { grid-template-columns:1fr; gap:48px; padding:70px 0 55px }
+  article svg { width:48px; height:48px }
+  h2 { font-size:23px; margin-top:6px }
+  footer { margin-top:60px }
+  .maker { font-size:15px; gap:12px }
+  .more { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+  .more strong { grid-column:1/-1; margin-bottom:5px }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root { scroll-behavior:auto }
+  .recording #bars path { animation:none }
+  .download { transition:none }
+}
+</style>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path d="M17.1 1c.1 1.3-.5 2.6-1.2 3.5-.9 1-2.1 1.7-3.4 1.6-.2-1.2.5-2.6 1.3-3.5C14.6 1.7 16 1 17.1 1Zm3.8 7.7c-3.7 2.2-3.1 7.3.6 8.8-.5 1.4-1.2 2.7-2.2 4-1.2 1.5-2.2 1.9-4 1.2-2.1-.8-3.2-.8-5.2 0-1.8.7-2.9.2-4.1-1.4C2.6 17 1.3 10.4 5.5 7.4 8.6 5.2 11 7.3 12.6 7.3c1.8 0 5.2-2.8 8.3 1.4Z"/></symbol>
+  <symbol id="stars" viewBox="0 0 32 32"><path d="M13 2Q14 13 24 14Q14 15 13 26Q12 15 2 14Q12 13 13 2ZM25 19Q25 24 30 25Q25 26 25 31Q24 26 20 25Q24 24 25 19ZM25 3v6m-3-3h6"/></symbol>
+</svg>
+<header>
+  <a class="brand" href="#top"><img width="46" height="46" alt="" src="data:image/webp;base64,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">FooSay</a>
+  <nav>
+    <a href="#features"><span lang="zh">功能介绍</span><span lang="en">Features</span></a>
+    <label class="language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M3 8h18M3 16h18"/></svg>
+      <span lang="zh">简体中文</span><span lang="en">English</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+      <select aria-label="切换语言 / Language"><option value="zh-CN">简体中文</option><option value="en">English</option></select>
+    </label>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1><span lang="zh"><span>开口说话，</span><span>文字即刻输入<b>。</b></span></span><span lang="en"><span>Speak. </span><span>Your words appear<b>.</b></span></span></h1>
+    <p class="lead"><span lang="zh">按住 Fn 说话，松开后，文字就会出现在光标处。</span><span lang="en">Hold Fn to speak. Release to insert text at your cursor.</span></p>
+    <a class="download" href="#"><svg aria-hidden="true"><use href="#apple"/></svg><span lang="zh">下载 macOS 版</span><span lang="en">Download for macOS</span></a>
+    <small>macOS 14.0+</small>
+    <div class="stage">
+      <svg class="ribbon" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="light" x2="1" y2=".2">
+            <stop stop-color="#a4caff"/><stop offset=".21" stop-color="#38bdff"/><stop offset=".5" stop-color="#fff"/><stop offset=".8" stop-color="#50d1ff"/><stop offset="1" stop-color="#599aff"/>
+          </linearGradient>
+          <filter id="blur" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+          <g id="lines" stroke="url(#light)"></g>
+        </defs>
+        <use href="#lines" filter="url(#blur)" stroke-width="4" opacity=".68"/>
+        <use href="#lines" stroke-width="1.15"/>
+      </svg>
+      <div class="note">
+        <div class="titlebar"><span lang="zh">备忘录</span><span lang="en">Notes</span></div>
+        <p class="text" aria-live="polite"></p>
+        <div class="capsule" aria-hidden="true">
+          <div class="voice">
+            <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg>
+            <svg id="bars" viewBox="0 0 130 38"></svg>
+          </div>
+          <div class="processing"><svg><use href="#stars"/></svg><span lang="zh">正在润色中…</span><span lang="en">Refining…</span></div>
+        </div>
+      </div>
+    </div>
+    <button class="replay"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-.8 6M21 4v6h-6"/></svg><span lang="zh">重播演示</span><span lang="en">Replay demo</span></button>
+  </section>
+  <section id="features">
+    <article>
+      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="1.5" y="6" width="29" height="20" rx="4"/><path stroke-width="2.3" d="M6 12h.1m4.9 0h.1m4.9 0h.1m4.9 0h.1m4.9 0h.1M6 16.5h.1m4.9 0h.1m4.9 0h.1m4.9 0h.1m4.9 0h.1M10 21h12"/></svg>
+      <h2><span lang="zh">快捷键听写</span><span lang="en">Keyboard dictation</span></h2>
+      <p lang="zh">短句按住 Fn 说。想说得久一点，轻按右侧 Option 开始，再按一次结束。</p>
+      <p lang="en">Hold Fn for a quick thought. For longer notes, tap Right Option to start and tap again to stop.</p>
+    </article>
+    <article>
+      <svg aria-hidden="true"><use href="#stars"/></svg>
+      <h2><span lang="zh">AI 润色</span><span lang="en">AI refinement</span></h2>
+      <p lang="zh">开启后，AI 可以补上标点，去掉「嗯」「呃」这样的口头语，保留你的原意。</p>
+      <p lang="en">Turn on AI refinement to add punctuation and remove fillers like “um” while keeping your wording.</p>
+    </article>
+    <article>
+      <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M19 2H8a4 4 0 0 0-4 4v20a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V11L19 2v6a3 3 0 0 0 3 3h6M9 18v3m3.5-6v9m3.5-7v5m3.5-8v11m3.5-8v5"/></svg>
+      <h2><span lang="zh">文件转录</span><span lang="en">File transcription</span></h2>
+      <p lang="zh">拖入音频或视频，在 Mac 本地生成 SRT 字幕，保存在原文件旁。</p>
+      <p lang="en">Drop in audio or video to create SRT subtitles on your Mac, right beside the original file.</p>
+    </article>
+  </section>
+  <a class="download" href="#"><svg aria-hidden="true"><use href="#apple"/></svg><span lang="zh">下载 macOS 版</span><span lang="en">Download for macOS</span></a>
+  <small>macOS 14.0+</small>
+</main>
+<footer>
+  <div class="maker">
+    <a href="#top">FooSay</a>
+    <span lang="zh">福强出品</span><span lang="en">Made by Fuqiang</span>
+    <a href="https://afoo.me/">afoo.me</a>
+  </div>
+  <div class="more">
+    <strong><span lang="zh">福强的更多内容</span><span lang="en">More from Fuqiang</span></strong>
+    <a href="https://afoo.me/"><span lang="zh">剑毅阁 志</span><span lang="en">Home Page</span></a>
+    <a href="https://kb.afoo.me/"><span lang="zh">福强私学</span><span lang="en">Fuqiang’s Private School</span></a>
+    <a href="https://jiagoubaike.com/"><span lang="zh">架构百科</span><span lang="en">Architecture Wiki</span></a>
+    <a href="https://afoo.me/posts.html"><span lang="zh">博客文章</span><span lang="en">Blog Posts</span></a>
+    <a href="https://afoo.me/books.html"><span lang="zh">创作出版</span><span lang="en">Books &amp; Publishing</span></a>
+    <a href="https://afoo.me/"><span lang="zh">产品与服务</span><span lang="en">Products &amp; Services</span></a>
+    <a href="https://auth.afoo.me/user.html"><span lang="zh">登录信息</span><span lang="en">Account</span></a>
+    <a href="https://afoo.me/crosslinks.html"><span lang="zh">更多链接</span><span lang="en">More Links</span></a>
+  </div>
+</footer>
+<script>
+const $ = selector => document.querySelector(selector);
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const output = $('.text');
+const capsule = $('.capsule');
+const picker = $('select');
+const samples = {
+  'zh-CN': ['明天下午三点嗯我们一起过一下设计稿', '明天下午三点，我们一起过一下设计稿。'],
+  en: ['Um let’s review the design tomorrow at three', 'Let’s review the design tomorrow at three.']
+};
+
+function path(parent, d) {
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',d);
+  parent.append(p);
+  return p;
+}
+// Interpolate between the edges of each ribbon.
+for (let i=0; i<=48; i++) {
+  const t=i/48;
+  const upper = 'M-40 '+(146+260*t)+' C295 '+(-186+445*t)+' 375 '+(428-370*t)+' 680 190 C970 115 1240 '+(-85+574*t)+' 1480 '+(90+185*t);
+  const lower = 'M-40 '+(260+215*t)+' C280 '+(520-440*t)+' 310 '+(566-355*t)+' 690 '+(357+90*t)+' S1080 '+(562-450*t)+' 1480 '+(324+163*t);
+  const line=path($('#lines'),upper+' '+lower);
+  line.setAttribute('opacity',.38+.62*Math.pow(1-t,6));
+  if (i===0) line.setAttribute('stroke','#dcfaff');
+}
+[3,9,18,12,26,34,18,9,15,23,31,19,12,21,10,6,2].forEach((height,i)=>{
+  const bar=path($('#bars'),'M'+(3+i*7.75)+' '+(19-height/2)+'v'+height);
+  bar.style.animationDelay=-((i*.31)%1.08)+'s';
+});
+
+let timer;
+function finish() {
+  clearTimeout(timer);
+  output.textContent=samples[language][1];
+  capsule.classList.remove('polish','recording');
+}
+function replay() {
+  clearTimeout(timer);
+  capsule.classList.remove('polish','recording');
+  capsule.classList.add("recording");
+  output.textContent=samples[language][0];
+  timer=setTimeout(()=>{
+    capsule.classList.add('polish');
+    timer=setTimeout(finish,1150);
+  },1850);
+}
+function localize() {
+  document.documentElement.lang=language;
+  document.title=language==='en' ? 'FooSay · Dictation for Mac' : 'FooSay · Mac 语音输入';
+  picker.value=language;
+  finish();
+}
+picker.onchange=()=>{
+  language=picker.value;
+  try { localStorage.setItem('foosay.language',language); } catch {}
+  localize();
+};
+$('.replay').onclick=replay;
+localize();
+if (!motion.matches) replay();
+motion.onchange=finish;
+new IntersectionObserver(([entry])=>{
+  for (const bar of $('#bars').children) bar.style.animationPlayState=entry.isIntersecting?'running':'paused';
+}).observe(capsule);
+</script>
+</body>
+</html>
