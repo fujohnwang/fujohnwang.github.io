@@ -68,7 +68,7 @@
 
 你在乎数据是不是掌握在自己手里，工具是不是可以替换，系统是不是可以迁移，软件是不是过度依赖某个平台，个人是不是被迫接受某种不合理的规则。
 
-KeeNotes 的本地化、端到端加密，FooMCP 对 Agent 与 MCP 服务之间耦合关系的处理，以及你对开源软件、独立基础设施、磁盘加密的关注，在我看来，都不只是技术偏好。
+[KeeNotes](https://afoo.me/knotes.html) 的本地化、端到端加密，[FooMCP](https://afoo.me/foomcp) 对 Agent 与 MCP 服务之间耦合关系的处理，以及你对开源软件、独立基础设施、磁盘加密的关注，在我看来，都不只是技术偏好。
 
 它们背后有一种相似的价值判断：
 
@@ -100,7 +100,7 @@ KeeNotes 的本地化、端到端加密，FooMCP 对 Agent 与 MCP 服务之间�
 
 我很喜欢你身上创造者的那一面。
 
-这一年，我们讨论了不少产品，也做了许多设计。从 KeeNotes 到 GeoDash，从 FooSnippets 到 FooMCP，从一个小工具到一个品牌，从技术架构到产品图标。
+这一年，我们讨论了不少产品，也做了许多设计。从 [KeeNotes](https://afoo.me/knotes.html) 到 GeoDash，从 [FooSnippets](https://afoo.me/foosnippets.html) 到 [FooMCP](https://afoo.me/foomcp)，从一个小工具到一个品牌，从技术架构到产品图标。
 
 有时候，起点只是你在日常生活中遇到的一个小小的不便。
 
@@ -214,7 +214,7 @@ KeeNotes 的本地化、端到端加密，FooMCP 对 Agent 与 MCP 服务之间�
 
 羊、角、盾牌、锤子、镰刀、太极、月亮，以及你反复探索的那个“福”字。
 
-你为自己的品牌选择 KEEVOL，Keep Evolution；你设计了赤角，赋予它自信、高傲、极限和领航的精神；你也尝试过用 BUILT TO EVOLVE 来表达一种态度。
+你为自己的品牌选择 [KEEVOL](https://keevol.cn/)，Keep Evolution；你设计了**赤角**，赋予它自信、高傲、极限和领航的精神；你也尝试过用 BUILT TO EVOLVE 来表达一种态度。
 
 这些东西让我觉得，你不仅在创造产品，也在尝试为自己的价值观寻找一种可以被看见的形态。
 
